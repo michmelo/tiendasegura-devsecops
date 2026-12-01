@@ -10,5 +10,5 @@ urllib3==1.26.18
 idna==3.6
 certifi==2023.7.22
 charset-normalizer==3.3.2
-prometheus-client==0.20.0
+prometheus-client==0.26.0
 prometheus-flask-exporter==0.23.0
