@@ -1,0 +1,8 @@
+venv/
+__pycache__/
+*.pyc
+data/
+zap_report*.html
+bandit_report.txt
+pip_audit_report.txt
+.env
