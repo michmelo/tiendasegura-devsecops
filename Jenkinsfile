@@ -29,7 +29,7 @@ pipeline {
             steps {
                 echo "=== [SAST] Analizando código fuente con Bandit ==="
                 sh '''
-                    docker run --rm --entrypoint sh ${IMAGE_TAG} -c \
+                    docker run --rm --user root --entrypoint sh ${IMAGE_TAG} -c \
                         "pip install -q bandit && bandit -r /app/app.py -f txt" \
                         > bandit_report.txt || true
                     cat bandit_report.txt
@@ -37,7 +37,7 @@ pipeline {
 
                 echo "=== [SCA] Auditando dependencias de requirements.txt con pip-audit ==="
                 sh '''
-                    docker run --rm --entrypoint sh ${IMAGE_TAG} -c \
+                    docker run --rm --user root --entrypoint sh ${IMAGE_TAG} -c \
                         "pip install -q pip-audit && pip-audit -r /app/requirements.txt" \
                         > pip_audit_report.txt 2>&1 || true
                     cat pip_audit_report.txt
